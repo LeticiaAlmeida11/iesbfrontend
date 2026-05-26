@@ -17,40 +17,53 @@ export function Login() {
   }
 
   return (
-    <div className={styles.container}>
-      <form className={styles.card} onSubmit={handleLogin}>
-        <h1>Login</h1>
+  <div className={styles.container}>
+    <form
+      className={styles.card}
+      onSubmit={handleLogin}
+    >
+      <h1 className={styles.title}>
+        Chronos
+      </h1>
 
-        <label htmlFor="username">
-          Usuário
-        </label>
+      <p className={styles.subtitle}>
+        Faça login para continuar
+      </p>
 
-        <input
-          id="username"
-          type="text"
-          value={username}
-          onChange={(e) =>
-            setUsername(e.target.value)
-          }
-        />
+      <label htmlFor="username">
+        Usuário
+      </label>
 
-        <label htmlFor="password">
-          Senha
-        </label>
+      <input
+        id="username"
+        type="text"
+        value={username}
+        onChange={(e) =>
+          setUsername(e.target.value)
+        }
+      />
 
-        <input
-          id="password"
-          type="password"
-          value={password}
-          onChange={(e) =>
-            setPassword(e.target.value)
-          }
-        />
+      <label htmlFor="password">
+        Senha
+      </label>
 
-        <button type="submit">
-          Entrar
-        </button>
+      <input
+        id="password"
+        type="password"
+        value={password}
+        onChange={(e) =>
+          setPassword(e.target.value)
+        }
+      />
 
+      <button
+        type="submit"
+        className={styles.loginButton}
+      >
+        Entrar
+      </button>
+
+      <div className={styles.links}>
         <button
           type="button"
           onClick={() =>
@@ -72,9 +85,14 @@ export function Login() {
         >
           Esqueci minha senha
         </button>
+      </div>
 
-        {message && <p>{message}</p>}
-      </form>
-    </div>
-  )
+      {message && (
+        <p className={styles.message}>
+          {message}
+        </p>
+      )}
+    </form>
+  </div>
+)
 }
